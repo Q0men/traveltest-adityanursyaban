@@ -40,11 +40,11 @@ public class AppTest {
         WebElement button = driver.findElement(By.name("submit"));
         button.click();
 
-        WebElement element1 = driver.findElement(By.xpath("//b[contains(text(),' ')]"));
+        WebElement element1 = driver.findElement(By.xpath("//b[contains(text(),' Dear ')]"));
         String actual1 = element1.getText();
         String expected1 = "Dear Aditya Nursyaban,";
 
-        WebElement element2 = driver.findElement(By.xpath("//b[contains(text(),' Note: Your user name is Adit.')]"));
+        WebElement element2 = driver.findElement(By.xpath("//b[contains(text(),' Note: Your user name is ')]"));
         String actual2 = element2.getText();
         String expected2 = "Note: Your user name is Adit.";
 
