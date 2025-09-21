@@ -1,0 +1,10 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="traveltest" verbose="1">
+      <test name="traveltest">
+    <classes>
+      <!-- <class name="com.juaracoding.ecommerce.commons.RadioCheckBoxTest"></class> -->
+      <class name="com.juaracoding.traveltest.AppTest"></class>
+    </classes>
+    </test>
+</suite>
