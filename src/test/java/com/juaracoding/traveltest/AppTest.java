@@ -40,15 +40,19 @@ public class AppTest {
         WebElement button = driver.findElement(By.name("submit"));
         button.click();
 
+        //Validate apakah register berhasil
+        String actual1 = driver.getCurrentUrl();
+        String expected1 = "https://demo.guru99.com/test/newtours/register_sucess.php";
+
         //code apakah pesan yang muncul sesuai dengan data yang di masukan 
-        String element1 = driver.findElement(By.xpath("//b[contains(text(),' Dear ')]")).getText();;
-        String expected1 = "Dear Aditya Nursyaban,";
+        String actual2 = driver.findElement(By.xpath("//b[contains(text(),' Dear ')]")).getText();;
+        String expected2 = "Dear Aditya Nursyaban,";
 
-        String element2 = driver.findElement(By.xpath("//b[contains(text(),' Note: Your user name is ')]")).getText();;
-        String expected2 = "Note: Your user name is Adit.";
+        String actual3 = driver.findElement(By.xpath("//b[contains(text(),' Note: Your user name is ')]")).getText();;
+        String expected3 = "Note: Your user name is Adit.";
 
-        Assert.assertEquals(element1, expected1);
-        Assert.assertEquals(element2, expected2);
+        Assert.assertEquals(actual2, expected2);
+        Assert.assertEquals(actual3, expected3);
     }
 
     @AfterMethod
