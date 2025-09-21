@@ -22,8 +22,8 @@ public class AppTest {
 
     @Test
     public void  registerUserTest() {
-        // WebElement firstname = driver.findElement(By.name("firstName"));
-        //      firstname.sendKeys("Aditya");
+
+        //Code untuk memasukan data user 
         driver.findElement(By.name("firstName")).sendKeys("Aditya");
         driver.findElement(By.name("lastName")).sendKeys("Nursyaban");
         driver.findElement(By.name("phone")).sendKeys("08533706751");
@@ -40,16 +40,15 @@ public class AppTest {
         WebElement button = driver.findElement(By.name("submit"));
         button.click();
 
-        WebElement element1 = driver.findElement(By.xpath("//b[contains(text(),' Dear ')]"));
-        String actual1 = element1.getText();
+        //code apakah pesan yang muncul sesuai dengan data yang di masukan 
+        String element1 = driver.findElement(By.xpath("//b[contains(text(),' Dear ')]")).getText();;
         String expected1 = "Dear Aditya Nursyaban,";
 
-        WebElement element2 = driver.findElement(By.xpath("//b[contains(text(),' Note: Your user name is ')]"));
-        String actual2 = element2.getText();
+        String element2 = driver.findElement(By.xpath("//b[contains(text(),' Note: Your user name is ')]")).getText();;
         String expected2 = "Note: Your user name is Adit.";
 
-        Assert.assertTrue(actual1.contains(expected1));
-        Assert.assertTrue(actual2.contains(expected2));
+        Assert.assertEquals(element1, expected1);
+        Assert.assertEquals(element2, expected2);
     }
 
     @AfterMethod
