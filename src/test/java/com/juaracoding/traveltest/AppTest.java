@@ -14,9 +14,11 @@ public class AppTest {
      private WebDriver driver;
 
     @BeforeMethod
-    public void beforeMethod(){
+    public void beforeMethod() throws InterruptedException{
         driver = new FirefoxDriver();
         driver.get("https://demo.guru99.com/test/newtours/register.php");
+        driver.manage().window().maximize();
+        Thread.sleep(3000);
     }
 
 
@@ -40,9 +42,10 @@ public class AppTest {
         WebElement button = driver.findElement(By.name("submit"));
         button.click();
 
-        //Validate apakah register berhasil
+        //Validate apakah register berhasil dan membawa ke halaman register berhasi 
         String actual1 = driver.getCurrentUrl();
         String expected1 = "https://demo.guru99.com/test/newtours/register_sucess.php";
+        Assert.assertEquals(actual1, expected1);
 
         //code apakah pesan yang muncul sesuai dengan data yang di masukan 
         String actual2 = driver.findElement(By.xpath("//b[contains(text(),' Dear ')]")).getText();;
